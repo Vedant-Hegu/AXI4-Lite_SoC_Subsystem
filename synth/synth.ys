@@ -1,0 +1,20 @@
+# Yosys synthesis and structural verification script for axi4_lite_soc_top
+read_verilog rtl/axi4_lite_slave_if.v
+read_verilog rtl/addr_decoder.v
+read_verilog rtl/reg_bank.v
+read_verilog rtl/ctrl_status_regs.v
+read_verilog rtl/gpio_periph.v
+read_verilog rtl/resp_router.v
+read_verilog rtl/axi4_lite_soc_top.v
+
+hierarchy -check -top axi4_lite_soc_top
+proc
+opt
+check
+stat
+
+# Full technology-independent gate-level synthesis
+synth -top axi4_lite_soc_top
+check
+stat
+write_verilog -noattr synth/axi4_lite_soc_top_netlist.v

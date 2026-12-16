@@ -1,0 +1,29 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node.js / Vite frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Compiled simulation binaries, waveforms & Cocotb build artifacts
+sim/*.vvp
+sim/*.vcd
+sim/explorer_build/
+sim/results.xml
+
+# Generated synthesis netlist (rebuilt by yosys -s synth/synth.ys)
+synth/axi4_lite_soc_top_netlist.v
+
+# Editor / OS temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+synth/*.log
